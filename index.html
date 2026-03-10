@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>9 TO 5 - Café & Brunch | Kaiserslautern</title>
-    
+    <meta name="description" content="9 TO 5 Café & Brunch in Kaiserslautern – Frühstück und Brunch täglich von 9 bis 17 Uhr. Hausgemachte Spezialitäten, Premium Kaffee und gemütliche Atmosphäre.">
+
     <!-- Google Fonts - Distinctive Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +124,9 @@
             flex-direction: column;
             gap: 5px;
             cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
         }
         
         .menu-toggle span {
@@ -674,11 +678,11 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="logo">9 TO 5</a>
-            <div class="menu-toggle" id="menuToggle">
+            <button class="menu-toggle" id="menuToggle" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about">Über Uns</a></li>
                 <li><a href="#menu">Speisekarte</a></li>
@@ -771,9 +775,21 @@
                 </p>
             </div>
             
+            <div class="menu-categories">
+                <button class="category-btn active" data-filter="all">Alle</button>
+                <button class="category-btn" data-filter="toast">Toast</button>
+                <button class="category-btn" data-filter="brioche">Brioche Sandwich</button>
+                <button class="category-btn" data-filter="bagel">Bagel</button>
+                <button class="category-btn" data-filter="bowl">Bowl</button>
+                <button class="category-btn" data-filter="sweets">Sweets</button>
+                <button class="category-btn" data-filter="kaffee">Kaffee & Co.</button>
+                <button class="category-btn" data-filter="iced">Iced Coffee</button>
+                <button class="category-btn" data-filter="limonade">Limonaden</button>
+            </div>
+
             <div class="menu-grid">
                 <!-- Toast Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="toast">
                     <h3>Toast</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -799,7 +815,7 @@
                 </div>
 
                 <!-- Brioche Sandwich Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="brioche">
                     <h3>Brioche Sandwich</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -832,7 +848,7 @@
                 </div>
 
                 <!-- Bagel Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="bagel">
                     <h3>Bagel</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -858,7 +874,7 @@
                 </div>
 
                 <!-- Bowl Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="bowl">
                     <h3>Bowl</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -884,7 +900,7 @@
                 </div>
 
                 <!-- Sweets Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="sweets">
                     <h3>Sweets</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -917,7 +933,7 @@
                 </div>
 
                 <!-- Kaffee Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="kaffee">
                     <h3>Kaffee & Co.</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -958,7 +974,7 @@
                 </div>
 
                 <!-- Iced Coffee Section -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="iced">
                     <h3>Iced Coffee</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -981,7 +997,7 @@
                 </div>
 
                 <!-- Hausgemachte Limonaden -->
-                <div class="menu-category">
+                <div class="menu-category" data-category="limonade">
                     <h3>Hausgemachte Limonaden</h3>
                     <div class="menu-item">
                         <div class="item-info">
@@ -1111,7 +1127,9 @@
         const navLinks = document.getElementById('navLinks');
         
         menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+            const isOpen = navLinks.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.setAttribute('aria-label', isOpen ? 'Navigation schließen' : 'Navigation öffnen');
         });
         
         // Close mobile menu when clicking a link
@@ -1121,6 +1139,26 @@
             });
         });
         
+        // Menu Category Filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const menuCategories = document.querySelectorAll('.menu-category');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                menuCategories.forEach(cat => {
+                    if (filter === 'all' || cat.dataset.category === filter) {
+                        cat.style.display = '';
+                    } else {
+                        cat.style.display = 'none';
+                    }
+                });
+            });
+        });
+
         // Navbar scroll effect
         const navbar = document.getElementById('navbar');
         
